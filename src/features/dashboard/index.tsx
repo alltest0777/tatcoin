@@ -20,7 +20,7 @@ import {
 import { Link } from "react-router-dom";
 import { useWalletStore } from "../../stores/wallet-store";
 import { useQuery } from "@tanstack/react-query";
-import { formatTatBalance, getTatBalance } from "../../services/bank";
+import { formatTatBalance, formatTokenBalance, getIbcOsmoBalance, getTatBalance } from "../../services/bank";
 import {
   formatBitcoinBalance,
   getBitcoinBalance,
@@ -38,6 +38,13 @@ export default function Dashboard() {
   const balanceQuery = useQuery({
     queryKey: ["tat-balance", address],
     queryFn: () => getTatBalance(address!),
+    enabled: Boolean(address),
+    refetchInterval: 10_000,
+  });
+
+  const osmoBalanceQuery = useQuery({
+    queryKey: ["tatcoin-ibc-osmo-balance", address],
+    queryFn: () => getIbcOsmoBalance(address!),
     enabled: Boolean(address),
     refetchInterval: 10_000,
   });
@@ -364,6 +371,21 @@ export default function Dashboard() {
               </div>
             );
           })}
+          {address && (
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/10 p-4">
+              <div>
+                <div className="font-medium text-white">Osmosis</div>
+                <div className="mt-1 text-xs text-slate-500">IBC on TatCoin</div>
+              </div>
+              <div className="font-semibold text-white">
+                {osmoBalanceQuery.isError
+                  ? "Unable to load OSMO balance"
+                  : osmoBalanceQuery.data === undefined
+                    ? "Loading..."
+                    : `${formatTokenBalance(osmoBalanceQuery.data, 6)} OSMO`}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
