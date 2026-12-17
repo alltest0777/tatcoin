@@ -16,6 +16,7 @@ import {
   RiGlobalLine,
   RiShieldCheckLine,
   RiWallet3Line,
+  RiArrowLeftRightLine,
 } from "react-icons/ri";
 import { Link } from "react-router-dom";
 import { useWalletStore } from "../../stores/wallet-store";
@@ -161,7 +162,7 @@ export default function Dashboard() {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
           <div>
             <div className="text-sm font-medium text-slate-400">
-              Total Balance
+              TatCoin balance
             </div>
 
             <div className="mt-3 flex items-baseline gap-3">
@@ -209,6 +210,14 @@ export default function Dashboard() {
               >
                 <RiArrowDownLine />
                 Receive
+              </Link>
+
+              <Link
+                to="/transfer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold transition hover:bg-white/10"
+              >
+                <RiArrowLeftRightLine />
+                Cross-chain send
               </Link>
             </>
           ) : (
@@ -394,7 +403,7 @@ export default function Dashboard() {
           <div className="flex items-start justify-between">
             <div>
               <div className="text-sm text-slate-500">Wallet Address</div>
-              <div className="mt-3 font-medium text-white">
+              <div className="mt-3 break-all font-medium text-white">
                 {address ?? "No wallet"}
               </div>
             </div>

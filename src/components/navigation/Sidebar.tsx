@@ -5,6 +5,7 @@ import {
   RiSettings3Line,
   RiShieldCheckLine,
   RiWallet3Line,
+  RiArrowLeftRightLine,
 } from "react-icons/ri";
 import { NavLink } from "react-router-dom";
 
@@ -12,6 +13,7 @@ const navigation = [
   { to: "/", label: "Dashboard", icon: RiDashboardLine, end: true },
   { to: "/wallet", label: "Wallet", icon: RiWallet3Line },
   { to: "/send", label: "Send", icon: RiExchangeFundsLine },
+  { to: "/transfer", label: "Cross-chain send", icon: RiArrowLeftRightLine },
   { to: "/swap", label: "Swap", icon: RiExchangeFundsLine },
   { to: "/receive", label: "Receive", icon: RiHistoryLine },
   { to: "/staking", label: "Staking", icon: RiShieldCheckLine },
@@ -21,7 +23,7 @@ const navigation = [
 
 export default function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-white/10 bg-slate-950/95 px-4 py-6 lg:block">
+    <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-white/10 bg-slate-950/95 flex-col overflow-y-auto px-4 py-6 lg:flex">
       <div className="mb-10 flex items-center gap-3 px-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400 font-bold text-slate-950">
           T
@@ -33,7 +35,7 @@ export default function Sidebar() {
         </div>
       </div>
 
-      <nav className="space-y-2">
+      <nav className="mb-6 space-y-2">
         {navigation.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
@@ -54,7 +56,7 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="absolute bottom-6 left-4 right-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+      <div className="mt-auto rounded-2xl border border-white/10 bg-white/5 p-4">
         <div className="mb-2 text-xs uppercase tracking-wider text-slate-500">
           Network
         </div>

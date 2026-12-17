@@ -2501,7 +2501,8 @@ export default function Send() {
         <h1 className="text-2xl font-semibold text-white">Send TAT</h1>
 
         <p className="mt-1 text-sm text-slate-500">
-          Send TatCoin to another address.
+          Send TatCoin to another address.{" "}
+          <Link to="/transfer"><span className="text-cyan-300">Transfer TAT to or from Osmosis →</span></Link>
         </p>
       </div>
 

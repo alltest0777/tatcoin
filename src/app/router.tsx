@@ -30,6 +30,10 @@ export const router = createBrowserRouter([
         element: <WalletSessionBoundary><Send /></WalletSessionBoundary>,
       },
       {
+        path: "transfer",
+        lazy: async () => ({ Component: (await import("../features/transfer")).default }),
+      },
+      {
         path: "swap",
         element: <WalletSessionBoundary><Swap /></WalletSessionBoundary>,
       },
