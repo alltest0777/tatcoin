@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { createWallet } from '../../lib/wallet-core';
 import { cancelPendingUnlock, useWalletStore } from '../../stores/wallet-store';
 
@@ -33,6 +34,7 @@ export default function Wallet() {
       <p className="break-all text-sm">BTC: {wallet.btcAddress ?? 'Not available'}</p>
       <p className="break-all text-sm">ETH: {wallet.ethAddress ?? 'Not available'}</p>
       {wallet.signer && <button className={buttonClass} onClick={() => { clear(); setMode('home'); wallet.lockWallet(); }}>Lock wallet</button>}
+      {wallet.signer && <Link className="block" to="/transfer"><span className="text-cyan-300">Cross-chain send →</span></Link>}
       <p className="text-xs text-slate-400">The session locks after 15 minutes or when this page closes. Signing still requires your explicit transaction confirmation.</p>
     </div>}
     {mode === 'home' && <div className="space-y-4">

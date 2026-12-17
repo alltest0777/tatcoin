@@ -7,6 +7,11 @@ export default defineConfig({
 
   server: {
     proxy: {
+      "/ibc/": {
+        target: "http://127.0.0.1:1317",
+        changeOrigin: true,
+      },
+
       "/cosmos": {
         target: "http://127.0.0.1:1317",
         changeOrigin: true,
