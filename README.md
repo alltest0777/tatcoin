@@ -83,7 +83,7 @@ sequenceDiagram
 
 ### Build from source
 
-Install Git, GNU Make and Go 1.26.11 or later. Check [go.mod](go.mod) for the minimum Go version on your branch. The module's `replace` directive selects the TatCoin fork of the Cosmos SDK (`github.com/alltest0777/tatcoin-cosmos-sdk`). Go applies that replacement automatically.
+Install Git, GNU Make and Go 1.26.12 or later. Check [go.mod](go.mod) for the minimum Go version on your branch. The module's `replace` directive selects the TatCoin fork of the Cosmos SDK (`github.com/alltest0777/tatcoin-cosmos-sdk`). Go applies that replacement automatically.
 
 Check the [release notes](https://github.com/alltest0777/tatcoin/releases) for mainnet compatibility. To build the `master` branch for your Linux host, run these commands from a directory where you can create a new checkout.
 
